@@ -1,0 +1,25 @@
+class Updatemigrationconcept < ActiveRecord::Migration[8.0]
+  def change
+create_table :products do |t|
+t.string :name
+t.integer :id
+  end
+
+  def change1
+create_table :categories do |t|
+t.string :name
+t.integer :type
+  end
+
+
+  def change2
+create_table :categoriestypes do |t|
+t.string :price
+t.integer :id
+  end
+
+  def table_join
+create_join_table :products, :categories, column_option: {null: true}
+create_join_table :products, :categoriestypes, table_name :categorization
+end
+end
